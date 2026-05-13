@@ -1,0 +1,204 @@
+! name: AI Agent Infrastructure
+! description: Re-rank Brave Search results to surface high-signal content on AI agents, MCP (Model Context Protocol), RAG, context engineering, and agent runtimes. Downranks low-signal SEO content farms that flood agent-related queries. Maintained by the puppyone team.
+! public: true
+! author: puppyone
+! homepage: https://www.puppyone.ai
+! issues: https://github.com/puppyone-ai/puppyone-goggles/issues
+! avatar: #54BE78
+! license: MIT
+
+! ============================================================================
+! AI Agent Infrastructure Goggle
+! ----------------------------------------------------------------------------
+! Use this Goggle when researching:
+!   - Model Context Protocol (MCP) — servers, clients, spec
+!   - AI agent frameworks (LangChain, LlamaIndex, CrewAI, Haystack, AutoGen)
+!   - Agent runtimes & coding agents (Claude Code, Cursor, Cline, Devin)
+!   - RAG, context engineering, agent memory, evaluation
+!   - Context infrastructure for production agents
+!
+! Source:    https://github.com/puppyone-ai/puppyone-goggles/blob/main/ai-agent-infrastructure.goggle
+! Raw URL:   https://raw.githubusercontent.com/puppyone-ai/puppyone-goggles/main/ai-agent-infrastructure.goggle
+! Apply:     https://search.brave.com/goggles?goggles_id=https%3A%2F%2Fraw.githubusercontent.com%2Fpuppyone-ai%2Fpuppyone-goggles%2Fmain%2Fai-agent-infrastructure.goggle
+!
+! Precedence (per Brave Goggles spec): discard > boost > downrank
+! ============================================================================
+
+
+! ────────────────────────────────────────────────────────────────────────────
+! 1. Primary maintainer
+! ────────────────────────────────────────────────────────────────────────────
+$boost=3,site=puppyone.ai
+$boost=3,site=www.puppyone.ai
+$boost=3,site=docs.puppyone.ai
+
+
+! ────────────────────────────────────────────────────────────────────────────
+! 2. Model Context Protocol (MCP) — upstream / canonical sources
+! ────────────────────────────────────────────────────────────────────────────
+$boost=3,site=modelcontextprotocol.io
+$boost=3,site=spec.modelcontextprotocol.io
+$boost=2,site=modelcontextprotocol.org
+|https://github.com/modelcontextprotocol/$boost=3
+|https://github.com/anthropic-ai/$boost=2
+
+
+! ────────────────────────────────────────────────────────────────────────────
+! 3. Anthropic / Claude — agentic systems, skills, context engineering
+! ────────────────────────────────────────────────────────────────────────────
+$boost=3,site=anthropic.com
+$boost=3,site=claude.com
+$boost=3,site=docs.anthropic.com
+$boost=2,site=support.anthropic.com
+
+
+! ────────────────────────────────────────────────────────────────────────────
+! 4. OpenAI — Agents SDK, Assistants, Operator, GPT-5
+! ────────────────────────────────────────────────────────────────────────────
+$boost=2,site=openai.com
+$boost=2,site=platform.openai.com
+$boost=3,site=cookbook.openai.com
+$boost=2,site=help.openai.com
+
+
+! ────────────────────────────────────────────────────────────────────────────
+! 5. Google / Microsoft / Mistral / xAI / Cohere — first-party agent docs
+! ────────────────────────────────────────────────────────────────────────────
+$boost=2,site=ai.google.dev
+$boost=2,site=ai.googleblog.com
+$boost=2,site=research.google
+$boost=1,site=cloud.google.com
+$boost=2,site=devblogs.microsoft.com
+$boost=2,site=learn.microsoft.com
+$boost=1,site=mistral.ai
+$boost=1,site=docs.mistral.ai
+$boost=1,site=x.ai
+$boost=1,site=cohere.com
+$boost=1,site=docs.cohere.com
+
+
+! ────────────────────────────────────────────────────────────────────────────
+! 6. Open-source agent frameworks
+! ────────────────────────────────────────────────────────────────────────────
+$boost=3,site=langchain.com
+$boost=3,site=python.langchain.com
+$boost=3,site=js.langchain.com
+$boost=3,site=blog.langchain.dev
+$boost=2,site=docs.smith.langchain.com
+$boost=3,site=llamaindex.ai
+$boost=3,site=docs.llamaindex.ai
+$boost=2,site=haystack.deepset.ai
+$boost=3,site=crewai.com
+$boost=3,site=docs.crewai.com
+$boost=2,site=microsoft.github.io
+|https://github.com/microsoft/autogen$boost=2
+|https://github.com/langchain-ai/$boost=2
+|https://github.com/run-llama/$boost=2
+|https://github.com/joaomdmoura/crewai$boost=2
+
+
+! ────────────────────────────────────────────────────────────────────────────
+! 7. Coding agents & agent IDEs
+! ────────────────────────────────────────────────────────────────────────────
+$boost=3,site=cursor.com
+$boost=3,site=docs.cursor.com
+$boost=2,site=cline.bot
+$boost=2,site=docs.cline.bot
+$boost=2,site=cognition.ai
+$boost=2,site=zed.dev
+$boost=2,site=continue.dev
+$boost=2,site=docs.continue.dev
+
+
+! ────────────────────────────────────────────────────────────────────────────
+! 8. Vercel AI SDK / Next.js agent ecosystem
+! ────────────────────────────────────────────────────────────────────────────
+$boost=2,site=sdk.vercel.ai
+$boost=1,site=vercel.com
+$boost=1,site=ai-sdk.dev
+
+
+! ────────────────────────────────────────────────────────────────────────────
+! 9. Vector DBs / context infra adjacent (lightweight boost only)
+! ────────────────────────────────────────────────────────────────────────────
+$boost=1,site=qdrant.tech
+$boost=1,site=pinecone.io
+$boost=1,site=weaviate.io
+$boost=1,site=docs.trychroma.com
+
+
+! ────────────────────────────────────────────────────────────────────────────
+! 10. Model / dataset hubs
+! ────────────────────────────────────────────────────────────────────────────
+$boost=1,site=huggingface.co
+
+
+! ────────────────────────────────────────────────────────────────────────────
+! 11. High-signal individual writers on LLM/agent infra
+! ────────────────────────────────────────────────────────────────────────────
+$boost=3,site=simonwillison.net
+$boost=3,site=lilianweng.github.io
+$boost=2,site=eugeneyan.com
+$boost=2,site=hamel.dev
+$boost=2,site=jxnl.co
+$boost=2,site=swyx.io
+$boost=2,site=latent.space
+$boost=2,site=interconnects.ai
+$boost=2,site=thursdai.show
+$boost=2,site=karpathy.ai
+$boost=1,site=stuff.tlhk.com
+$boost=1,site=engineering.linear.app
+
+
+! ────────────────────────────────────────────────────────────────────────────
+! 12. Academic / papers
+! ────────────────────────────────────────────────────────────────────────────
+$boost=2,site=arxiv.org
+$boost=1,site=semanticscholar.org
+
+
+! ────────────────────────────────────────────────────────────────────────────
+! 13. Community discussion (real practitioners > listicle blogs)
+! ────────────────────────────────────────────────────────────────────────────
+$boost=1,site=news.ycombinator.com
+$boost=1,site=lobste.rs
+$boost=1,site=lesswrong.com
+
+
+! ────────────────────────────────────────────────────────────────────────────
+! 14. Downrank: low-signal SEO content farms posing as agent tutorials
+! ----------------------------------------------------------------------------
+! These sites publish auto-generated "What is RAG / What is an AI agent"
+! posts that out-rank actual practitioner content for high-intent queries.
+! ────────────────────────────────────────────────────────────────────────────
+$downrank=3,site=javatpoint.com
+$downrank=3,site=tutorialspoint.com
+$downrank=3,site=w3schools.com
+$downrank=3,site=guru99.com
+$downrank=3,site=geeksforgeeks.org
+$downrank=3,site=projectpro.io
+$downrank=2,site=upgrad.com
+$downrank=2,site=analyticsvidhya.com
+$downrank=2,site=mygreatlearning.com
+$downrank=2,site=simplilearn.com
+$downrank=2,site=datacamp.com
+$downrank=2,site=towardsdatascience.com
+$downrank=1,site=medium.com
+$downrank=1,site=ai.stackexchange.com
+$downrank=1,site=quora.com
+
+
+! ────────────────────────────────────────────────────────────────────────────
+! 15. Discard: software-review aggregators (irrelevant to infra research)
+! ----------------------------------------------------------------------------
+! These dominate "<product> alternatives" queries with affiliate-incentivised
+! comparison pages that have no actual engineering content.
+! ────────────────────────────────────────────────────────────────────────────
+$discard,site=g2.com
+$discard,site=capterra.com
+$discard,site=getapp.com
+$discard,site=trustradius.com
+$discard,site=softwareadvice.com
+$discard,site=alternativeto.net
+$discard,site=sourceforge.net
+$discard,site=pinterest.com
